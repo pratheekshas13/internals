@@ -12,11 +12,13 @@ pipeline {
       
 stage('Build & Execute Script') {
     steps {
+        echo 'Checking Python installation...'
+        bat '"C:\\Users\\ASUS\\AppData\\Local\\Python\\bin\\python.exe" --version'
+
         echo 'Running first.py...'
-        bat '"C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" first.py'
+        bat '"C:\\Users\\ASUS\\AppData\\Local\\Python\\bin\\python.exe" first.py'
     }
 }
-
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
